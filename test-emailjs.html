@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test EmailJS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test EmailJS</h1>
+    <p>Ce formulaire simple permet de tester si EmailJS fonctionne correctement.</p>
+    
+    <form id="test-form">
+        <div class="form-group">
+            <label for="from_name">Votre nom:</label>
+            <input type="text" id="from_name" name="from_name" value="Test Utilisateur" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="reply_to">Votre email:</label>
+            <input type="email" id="reply_to" name="reply_to" value="test@example.com" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="4" required>Ceci est un message de test pour vérifier si EmailJS fonctionne correctement.</textarea>
+        </div>
+        
+        <button type="submit">Envoyer le test</button>
+    </form>
+    
+    <div id="result" class="result">
+        <h3>Résultat:</h3>
+        <pre id="result-content"></pre>
+    </div>
+
+    <!-- Inclure EmailJS et le fichier de configuration -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="emailjs-config.js"></script>
+    
+    <script>
+        // Initialiser EmailJS
+        document.addEventListener('DOMContentLoaded', function() {
+            // Afficher les valeurs de configuration pour vérification
+            console.log('Configuration EmailJS:', {
+                PUBLIC_KEY: EMAILJS_CONFIG.PUBLIC_KEY,
+                SERVICE_ID: EMAILJS_CONFIG.SERVICE_ID,
+                TEMPLATE_ID: EMAILJS_CONFIG.TEMPLATE_ID,
+                DESTINATION_EMAIL: EMAILJS_CONFIG.DESTINATION_EMAIL
+            });
+            
+            // Initialiser EmailJS
+            emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
+            
+            // Gérer la soumission du formulaire
+            document.getElementById('test-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Récupérer les valeurs du formulaire
+                const fromName = document.getElementById('from_name').value;
+                const replyTo = document.getElementById('reply_to').value;
+                const message = document.getElementById('message').value;
+                
+                // Préparer les paramètres pour le template
+                const templateParams = {
+                    to_email: EMAILJS_CONFIG.DESTINATION_EMAIL,
+                    subject: 'Test EmailJS',
+                    from_name: fromName,
+                    reply_to: replyTo,
+                    message: message
+                };
+                
+                // Afficher les paramètres dans la console
+                console.log('Paramètres du template:', templateParams);
+                
+                // Afficher le résultat
+                const resultDiv = document.getElementById('result');
+                const resultContent = document.getElementById('result-content');
+                resultDiv.style.display = 'block';
+                resultContent.textContent = 'Envoi en cours...';
+                
+                // Envoyer l'email via EmailJS
+                emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, templateParams)
+                    .then(function(response) {
+                        console.log('SUCCESS!', response);
+                        resultContent.textContent = 'Email envoyé avec succès!\n\nRéponse: ' + 
+                            JSON.stringify(response, null, 2);
+                        resultDiv.style.backgroundColor = '#dff0d8';
+                    }, function(error) {
+                        console.error('FAILED...', error);
+                        resultContent.textContent = 'Échec de l\'envoi!\n\nErreur: ' + 
+                            JSON.stringify(error, null, 2);
+                        resultDiv.style.backgroundColor = '#f2dede';
+                    });
+            });
+        });
+    </script>
+</body>
+</html>

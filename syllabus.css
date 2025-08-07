@@ -1,0 +1,501 @@
+/* Styles spécifiques pour la page Syllabus */
+
+.introduction {
+    padding: 80px 0;
+    background: var(--light-gray);
+}
+
+.intro-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.intro-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: var(--dark-gray);
+}
+
+.objectifs {
+    padding: 80px 0;
+    background: white;
+}
+
+.objectifs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.objectif-item {
+    background: var(--light-gray);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.objectif-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(246, 96, 10, 0.1);
+}
+
+.objectif-item h3 {
+    color: var(--primary-orange);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.parcours {
+    padding: 80px 0;
+    background: var(--light-gray);
+}
+
+.parcours-intro {
+    max-width: 800px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.parcours-intro p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: var(--dark-gray);
+}
+
+.parcours-list {
+    display: grid;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.parcours-item {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.parcours-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(246, 96, 10, 0.15);
+}
+
+.parcours-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.parcours-header h3 {
+    color: var(--primary-orange);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.duree {
+    background: var(--primary-orange);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.parcours-item h4 {
+    color: var(--dark-gray);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.modules {
+    margin: 20px 0;
+}
+
+.modules ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.modules li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 8px;
+    color: var(--dark-gray);
+}
+
+.modules li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--primary-orange);
+    font-weight: bold;
+}
+
+.ressources {
+    padding: 80px 0;
+    background: white;
+}
+
+.ressources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.ressource-category {
+    background: var(--light-gray);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.ressource-category h3 {
+    color: var(--primary-orange);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.ressource-category ul {
+    list-style: none;
+    padding: 0;
+}
+
+.ressource-category li {
+    padding: 8px 0;
+    color: var(--dark-gray);
+    border-bottom: 1px solid rgba(246, 96, 10, 0.1);
+}
+
+.ressource-category li:last-child {
+    border-bottom: none;
+}
+
+.resultats {
+    padding: 80px 0;
+    background: var(--light-gray);
+}
+
+.resultats-intro {
+    max-width: 800px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.resultats-intro p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: var(--dark-gray);
+}
+
+.resultats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.resultat-item {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.resultat-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(246, 96, 10, 0.15);
+}
+
+.resultat-item h3 {
+    color: var(--primary-orange);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.resultat-item h4 {
+    color: var(--dark-gray);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+/* Chronogramme Section */
+.chronogramme {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+}
+
+.chronogramme-intro {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.chronogramme-intro p {
+    font-size: 1.1rem;
+    margin: 10px 0;
+}
+
+.chronogramme-table {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.table-header {
+    display: grid;
+    grid-template-columns: 120px 1fr 1fr;
+    background: rgba(255, 255, 255, 0.2);
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.table-header > div {
+    padding: 20px 15px;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.table-header > div:last-child {
+    border-right: none;
+}
+
+.table-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 1fr;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.table-row:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+.col-semaine {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.semaine-number {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 1rem;
+    min-width: 40px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.col-seance {
+    padding: 20px 15px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.col-seance:last-child {
+    border-right: none;
+}
+
+/* Responsive Design pour Chronogramme */
+@media (max-width: 768px) {
+    .chronogramme-table {
+        margin: 0 20px;
+    }
+    
+    .table-header,
+    .table-row {
+        grid-template-columns: 80px 1fr 1fr;
+        font-size: 0.85rem;
+    }
+    
+    .col-semaine,
+    .col-seance {
+        padding: 15px 10px;
+    }
+    
+    .semaine-number {
+        padding: 6px 8px;
+        font-size: 0.85rem;
+        min-width: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .table-header,
+    .table-row {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .col-semaine {
+        background: rgba(255, 255, 255, 0.2);
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .col-seance {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .table-row:hover {
+        transform: none;
+    }
+}
+
+.labs {
+    padding: 80px 0;
+    background: white;
+}
+
+.lab-section {
+    margin-bottom: 60px;
+}
+
+.lab-section h3 {
+    color: var(--primary-orange);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.lab-intro {
+    max-width: 600px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.lab-intro p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    color: var(--dark-gray);
+}
+
+.labs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.lab-item {
+    background: var(--light-gray);
+    padding: 30px;
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lab-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(246, 96, 10, 0.1);
+}
+
+.lab-item h4 {
+    color: var(--primary-orange);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.lab-item p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .parcours-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .duree {
+        align-self: flex-start;
+    }
+    
+    .objectifs-grid,
+    .ressources-grid,
+    .resultats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .labs-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .parcours-item,
+    .objectif-item,
+    .resultat-item,
+    .lab-item {
+        padding: 20px;
+    }
+    
+    .introduction,
+    .objectifs,
+    .parcours,
+    .ressources,
+    .resultats,
+    .labs {
+        padding: 60px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero .subtitle {
+        font-size: 1rem;
+    }
+    
+    .parcours-header h3 {
+        font-size: 1.5rem;
+    }
+    
+    .parcours-item h4 {
+        font-size: 1.3rem;
+    }
+    
+    .lab-section h3 {
+        font-size: 1.8rem;
+    }
+}

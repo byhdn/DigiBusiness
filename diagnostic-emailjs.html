@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostic EmailJS - DigiBusiness</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #555;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        .info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .config-display {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        .form-test {
+            margin: 20px 0;
+        }
+        .form-test input, .form-test textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            box-sizing: border-box;
+        }
+        .log {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Diagnostic EmailJS - DigiBusiness</h1>
+        <p>Cet outil va diagnostiquer et tester votre configuration EmailJS pour identifier les problèmes.</p>
+        
+        <!-- Section 1: Vérification de la configuration -->
+        <div class="test-section">
+            <h3>1. Vérification de la configuration</h3>
+            <div id="config-status">Chargement...</div>
+            <div id="config-display" class="config-display"></div>
+        </div>
+        
+        <!-- Section 2: Test de connexion EmailJS -->
+        <div class="test-section">
+            <h3>2. Test de connexion EmailJS</h3>
+            <button onclick="testEmailJSConnection()">Tester la connexion</button>
+            <div id="connection-status"></div>
+        </div>
+        
+        <!-- Section 3: Test d'envoi simple -->
+        <div class="test-section">
+            <h3>3. Test d'envoi d'email simple</h3>
+            <div class="form-test">
+                <input type="text" id="test-name" placeholder="Votre nom" value="Test Diagnostic">
+                <input type="email" id="test-email" placeholder="Votre email" value="test@example.com">
+                <textarea id="test-message" placeholder="Message de test" rows="3">Ceci est un test automatique du système EmailJS pour DigiBusiness.</textarea>
+                <button onclick="sendTestEmail()">Envoyer email de test</button>
+            </div>
+            <div id="test-email-status"></div>
+        </div>
+        
+        <!-- Section 4: Simulation formulaire partiel -->
+        <div class="test-section">
+            <h3>4. Test formulaire partiel (comme dans inscription.html)</h3>
+            <div class="form-test">
+                <input type="text" id="partial-nom" placeholder="Nom complet" value="">
+                <input type="number" id="partial-age" placeholder="Âge" value="">
+                <input type="text" id="partial-localite" placeholder="Localité" value="">
+                <button onclick="simulatePartialForm()">Simuler saisie partielle</button>
+            </div>
+            <div id="partial-form-status"></div>
+        </div>
+        
+        <!-- Section 5: Logs en temps réel -->
+        <div class="test-section">
+            <h3>5. Logs en temps réel</h3>
+            <button onclick="clearLogs()">Effacer les logs</button>
+            <div id="logs" class="log"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="emailjs-config.js"></script>
+    
+    <script>
+        // Variables globales
+        let logsContainer;
+        
+        // Fonction pour ajouter des logs
+        function addLog(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = `[${timestamp}] ${type.toUpperCase()}: ${message}\n`;
+            logsContainer.textContent += logEntry;
+            logsContainer.scrollTop = logsContainer.scrollHeight;
+            console.log(logEntry);
+        }
+        
+        // Fonction pour effacer les logs
+        function clearLogs() {
+            logsContainer.textContent = '';
+            addLog('Logs effacés');
+        }
+        
+        // Fonction pour afficher le statut
+        function showStatus(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+        
+        // 1. Vérification de la configuration
+        function checkConfiguration() {
+            addLog('Vérification de la configuration EmailJS...');
+            
+            try {
+                if (typeof EMAILJS_CONFIG === 'undefined') {
+                    showStatus('config-status', '❌ Erreur: EMAILJS_CONFIG non trouvé', 'error');
+                    addLog('ERREUR: EMAILJS_CONFIG non défini', 'error');
+                    return false;
+                }
+                
+                const config = EMAILJS_CONFIG;
+                const configDisplay = document.getElementById('config-display');
+                
+                // Vérifier chaque paramètre
+                const checks = {
+                    'PUBLIC_KEY': config.PUBLIC_KEY,
+                    'SERVICE_ID': config.SERVICE_ID,
+                    'TEMPLATE_ID': config.TEMPLATE_ID,
+                    'DESTINATION_EMAIL': config.DESTINATION_EMAIL
+                };
+                
+                let allValid = true;
+                let configText = 'Configuration actuelle:\n';
+                
+                for (const [key, value] of Object.entries(checks)) {
+                    const isValid = value && value.trim() !== '' && !value.includes('votre_') && !value.includes('YOUR_');
+                    configText += `${key}: ${value || 'NON DÉFINI'} ${isValid ? '✅' : '❌'}\n`;
+                    
+                    if (!isValid) {
+                        allValid = false;
+                        addLog(`ERREUR: ${key} invalide ou manquant: ${value}`, 'error');
+                    }
+                }
+                
+                configDisplay.textContent = configText;
+                
+                if (allValid) {
+                    showStatus('config-status', '✅ Configuration valide', 'success');
+                    addLog('Configuration EmailJS valide', 'success');
+                    return true;
+                } else {
+                    showStatus('config-status', '❌ Configuration incomplète ou invalide', 'error');
+                    addLog('Configuration EmailJS invalide', 'error');
+                    return false;
+                }
+                
+            } catch (error) {
+                showStatus('config-status', `❌ Erreur: ${error.message}`, 'error');
+                addLog(`ERREUR lors de la vérification: ${error.message}`, 'error');
+                return false;
+            }
+        }
+        
+        // 2. Test de connexion EmailJS
+        function testEmailJSConnection() {
+            addLog('Test de connexion EmailJS...');
+            
+            try {
+                if (typeof emailjs === 'undefined') {
+                    showStatus('connection-status', '❌ EmailJS non chargé', 'error');
+                    addLog('ERREUR: EmailJS non chargé', 'error');
+                    return;
+                }
+                
+                // Initialiser EmailJS
+                emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
+                addLog('EmailJS initialisé avec la clé publique');
+                
+                showStatus('connection-status', '✅ EmailJS connecté et initialisé', 'success');
+                addLog('Connexion EmailJS réussie', 'success');
+                
+            } catch (error) {
+                showStatus('connection-status', `❌ Erreur de connexion: ${error.message}`, 'error');
+                addLog(`ERREUR de connexion: ${error.message}`, 'error');
+            }
+        }
+        
+        // 3. Test d'envoi d'email simple
+        function sendTestEmail() {
+            addLog('Envoi d\'email de test...');
+            
+            const name = document.getElementById('test-name').value;
+            const email = document.getElementById('test-email').value;
+            const message = document.getElementById('test-message').value;
+            
+            if (!name || !email || !message) {
+                showStatus('test-email-status', '❌ Veuillez remplir tous les champs', 'warning');
+                addLog('ATTENTION: Champs manquants pour le test', 'warning');
+                return;
+            }
+            
+            const templateParams = {
+                to_email: EMAILJS_CONFIG.DESTINATION_EMAIL,
+                subject: 'Test EmailJS - Diagnostic DigiBusiness',
+                from_name: name,
+                reply_to: email,
+                message: message
+            };
+            
+            addLog(`Paramètres d'envoi: ${JSON.stringify(templateParams, null, 2)}`);
+            
+            showStatus('test-email-status', '⏳ Envoi en cours...', 'info');
+            
+            emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, templateParams)
+                .then(function(response) {
+                    showStatus('test-email-status', '✅ Email envoyé avec succès!', 'success');
+                    addLog(`Email envoyé avec succès: ${JSON.stringify(response)}`, 'success');
+                })
+                .catch(function(error) {
+                    showStatus('test-email-status', `❌ Échec de l'envoi: ${error.text || error.message}`, 'error');
+                    addLog(`ERREUR d'envoi: ${JSON.stringify(error)}`, 'error');
+                });
+        }
+        
+        // 4. Simulation formulaire partiel
+        function simulatePartialForm() {
+            addLog('Simulation de formulaire partiel...');
+            
+            // Simuler la saisie progressive
+            const nom = document.getElementById('partial-nom');
+            const age = document.getElementById('partial-age');
+            const localite = document.getElementById('partial-localite');
+            
+            // Remplir progressivement
+            setTimeout(() => {
+                nom.value = 'Jean Dupont';
+                addLog('Nom saisi: Jean Dupont');
+                
+                setTimeout(() => {
+                    age.value = '25';
+                    addLog('Âge saisi: 25');
+                    
+                    setTimeout(() => {
+                        localite.value = 'Paris';
+                        addLog('Localité saisie: Paris');
+                        
+                        // Envoyer les données partielles
+                        sendPartialData();
+                    }, 1000);
+                }, 1000);
+            }, 1000);
+        }
+        
+        function sendPartialData() {
+            addLog('Envoi des données partielles...');
+            
+            const data = {
+                'nom-complet': document.getElementById('partial-nom').value,
+                'age': document.getElementById('partial-age').value,
+                'localite': document.getElementById('partial-localite').value,
+                'timestamp': new Date().toLocaleString('fr-FR'),
+                'status': 'Test - Données partielles'
+            };
+            
+            let emailContent = 'Test de formulaire partiel DigiBusiness\n\n';
+            emailContent += `Horodatage: ${data.timestamp}\n`;
+            emailContent += `Statut: ${data.status}\n\n`;
+            emailContent += '=== DONNÉES SAISIES ===\n';
+            
+            for (const [key, value] of Object.entries(data)) {
+                if (value && key !== 'timestamp' && key !== 'status') {
+                    emailContent += `${key}: ${value}\n`;
+                }
+            }
+            
+            const templateParams = {
+                to_email: EMAILJS_CONFIG.DESTINATION_EMAIL,
+                subject: '[TEST PARTIEL] Diagnostic DigiBusiness',
+                from_name: data['nom-complet'] || 'Test Utilisateur',
+                reply_to: 'test@digibusiness.com',
+                message: emailContent
+            };
+            
+            addLog(`Données partielles à envoyer: ${JSON.stringify(data, null, 2)}`);
+            
+            showStatus('partial-form-status', '⏳ Envoi des données partielles...', 'info');
+            
+            emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, templateParams)
+                .then(function(response) {
+                    showStatus('partial-form-status', '✅ Données partielles envoyées!', 'success');
+                    addLog(`Données partielles envoyées: ${JSON.stringify(response)}`, 'success');
+                })
+                .catch(function(error) {
+                    showStatus('partial-form-status', `❌ Échec envoi partiel: ${error.text || error.message}`, 'error');
+                    addLog(`ERREUR envoi partiel: ${JSON.stringify(error)}`, 'error');
+                });
+        }
+        
+        // Initialisation au chargement de la page
+        document.addEventListener('DOMContentLoaded', function() {
+            logsContainer = document.getElementById('logs');
+            addLog('Diagnostic EmailJS démarré');
+            
+            // Vérifier automatiquement la configuration
+            if (checkConfiguration()) {
+                testEmailJSConnection();
+            }
+        });
+    </script>
+</body>
+</html>

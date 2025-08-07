@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - DigiBusiness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>DigiBusiness</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="syllabus.html" class="nav-link">Programme</a>
+                <a href="inscription.html" class="nav-link active">Inscription</a>
+            </div>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Rejoins DigiBusiness</h1>
+            <p class="subtitle">Remplis le formulaire pour commencer ton aventure digitale</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="form-section">
+            <div class="container">
+                <form action="#" method="POST" class="kyc-form">
+                    <h2>📄 Formulaire KYC – Programme Présence Digitale & e-Commerce</h2>
+                    <p class="form-intro">DigiFemmes x HDN Training – Version 2025</p>
+
+                    <fieldset>
+                        <legend>🧍 Informations personnelles</legend>
+                        <div class="form-group">
+                            <label for="nom-complet">Nom complet :</label>
+                            <input type="text" id="nom-complet" name="nom-complet" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Âge :</label>
+                            <input type="number" id="age" name="age" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="localite">Localité (ville/quartier) :</label>
+                            <input type="text" id="localite" name="localite" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact">Contact principal (WhatsApp ou téléphone) :</label>
+                            <input type="tel" id="contact" name="contact" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Adresse email (si disponible) :</label>
+                            <input type="email" id="email" name="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="langues">Langue(s) parlée(s) :</label>
+                            <input type="text" id="langues" name="langues">
+                        </div>
+                        <div class="form-group">
+                            <label>Niveau scolaire ou diplôme atteint :</label>
+                            <select name="niveau-scolaire">
+                                <option value="aucun">Aucun</option>
+                                <option value="primaire">Primaire</option>
+                                <option value="secondaire">Secondaire</option>
+                                <option value="superieur">Supérieur</option>
+                            </select>
+                        </div>
+                        <div class="form-group radio-group">
+                            <label>Avez-vous déjà suivi une formation DigiFemmes ?</label>
+                            <label><input type="radio" name="formation-digifemmes" value="oui"> Oui</label>
+                            <label><input type="radio" name="formation-digifemmes" value="non"> Non</label>
+                        </div>
+                        <div class="form-group">
+                            <label for="precision-formation">Si oui, précisez le module ou l’année :</label>
+                            <input type="text" id="precision-formation" name="precision-formation">
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>👩🏽‍💼 Informations sur l’activité ou le projet</legend>
+                        <div class="form-group">
+                            <label for="nom-activite">Nom de votre activité ou entreprise :</label>
+                            <input type="text" id="nom-activite" name="nom-activite">
+                        </div>
+                        <div class="form-group">
+                            <label>Statut actuel :</label>
+                            <select name="statut-activite">
+                                <option value="demarre">Je démarre / idée en cours</option>
+                                <option value="activite-recente">Je suis déjà en activité (moins de 2 ans)</option>
+                                <option value="activite-existante">Activité existante (plus de 2 ans)</option>
+                                <option value="entreprise-formelle">Entreprise enregistrée / formelle</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Secteur d’activité principal :</label>
+                            <select name="secteur-activite">
+                                <option value="mode">Mode / Beauté / Coiffure</option>
+                                <option value="alimentation">Alimentation / Restauration</option>
+                                <option value="artisanat">Artisanat / Création</option>
+                                <option value="services">Services (transport, santé, etc.)</option>
+                                <option value="commerce">Commerce général</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                            <input type="text" name="secteur-autre-precision" placeholder="Précisez si autre">
+                        </div>
+                        <div class="form-group radio-group">
+                            <label>Avez-vous déjà une page Facebook / Instagram pro ?</label>
+                            <label><input type="radio" name="page-pro" value="oui"> Oui</label>
+                            <label><input type="radio" name="page-pro" value="non"> Non</label>
+                        </div>
+                        <div class="form-group">
+                            <label for="liens-reseaux">Si oui, indiquez les liens :</label>
+                            <input type="text" id="liens-reseaux" name="liens-reseaux">
+                        </div>
+                        <div class="form-group radio-group">
+                            <label>Utilisez-vous WhatsApp Business pour votre activité ?</label>
+                            <label><input type="radio" name="whatsapp-business" value="oui"> Oui</label>
+                            <label><input type="radio" name="whatsapp-business" value="non"> Non</label>
+                        </div>
+                        <div class="form-group radio-group">
+                            <label>Si oui, avez-vous un catalogue produit actif ?</label>
+                            <label><input type="radio" name="catalogue-whatsapp" value="oui"> Oui</label>
+                            <label><input type="radio" name="catalogue-whatsapp" value="non"> Non</label>
+                        </div>
+                        <div class="form-group">
+                            <label>Avez-vous déjà un site internet ?</label>
+                            <select name="site-internet">
+                                <option value="non">Non</option>
+                                <option value="oui">Oui</option>
+                                <option value="inactif">J’en ai eu un mais il n’est plus actif</option>
+                            </select>
+                            <input type="text" name="lien-site" placeholder="Mettre le lien si oui">
+                        </div>
+                        <div class="form-group">
+                            <label for="description-produits">Qu’est-ce que vous vendez ou proposez ? (Décrivez vos produits ou services en quelques lignes)</label>
+                            <textarea id="description-produits" name="description-produits" rows="4"></textarea>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>🎯 Objectifs et attentes</legend>
+                        <div class="form-group checkbox-group">
+                            <label>Que souhaitez-vous apprendre en priorité dans cette formation ? (choix multiples)</label>
+                            <label><input type="checkbox" name="objectifs[]" value="visibilite"> Être plus visible sur les réseaux</label>
+                            <label><input type="checkbox" name="objectifs[]" value="vendre"> Apprendre à vendre en ligne</label>
+                            <label><input type="checkbox" name="objectifs[]" value="creer-site"> Créer un site web</label>
+                            <label><input type="checkbox" name="objectifs[]" value="publicite"> Comprendre la publicité digitale</label>
+                            <label><input type="checkbox" name="objectifs[]" value="automatiser"> Automatiser mon activité</label>
+                            <label><input type="checkbox" name="objectifs[]" value="autre"> Autre <input type="text" name="objectif-autre-precision" placeholder="Précisez"></label>
+                        </div>
+                        <div class="form-group">
+                            <label>Quels sont aujourd’hui vos plus grands blocages ou difficultés dans votre activité ?</label>
+                            <input type="text" name="blocages">
+                        </div>
+                        <div class="form-group">
+                            <label>Combien de temps par semaine êtes-vous disponible pour suivre la formation ?</label>
+                            <select name="disponibilite">
+                                <option value="moins-2h">Moins de 2h</option>
+                                <option value="2-4h">2 à 4h</option>
+                                <option value="plus-4h">Plus de 4h</option>
+                            </select>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <label>Avez-vous accès à :</label>
+                            <label><input type="checkbox" name="acces[]" value="smartphone"> Un smartphone avec connexion internet</label>
+                            <label><input type="checkbox" name="acces[]" value="ordinateur"> Un ordinateur personnel</label>
+                            <label><input type="checkbox" name="acces[]" value="tablette"> Une tablette</label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>🔐 Validation</legend>
+                        <div class="form-group radio-group">
+                            <label>Autorisez-vous l’équipe DigiFemmes x HDN à vous contacter via WhatsApp ou appel pour vous orienter et valider votre inscription ?</label>
+                            <label><input type="radio" name="autorisation-contact" value="oui"> Oui</label>
+                            <label><input type="radio" name="autorisation-contact" value="non"> Non</label>
+                        </div>
+                        <div class="form-group">
+                            <label>Comment avez-vous entendu parler de cette formation ?</label>
+                            <input type="text" name="source-decouverte">
+                        </div>
+                    </fieldset>
+
+                    <div class="form-footer">
+                        <p>📎 Merci pour vos réponses. Elles nous aideront à personnaliser au mieux votre parcours !</p>
+                        <p>En remplissant ce formulaire, vous exprimez votre volonté de rejoindre une communauté dynamique de femmes prêtes à digitaliser leur activité.</p>
+                        <button type="submit" class="cta-button">Soumettre mon inscription</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>DigiBusiness est une formation certifiante proposée par DigiFemmes x HDN Training</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="emailjs-config.js"></script>
+    <script src="script.js"></script>
+    <script src="emailjs-form-handler.js"></script>
+</body>
+</html>

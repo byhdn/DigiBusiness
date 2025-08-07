@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Simple EmailJS - DigiBusiness</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        .warning { background-color: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background-color: #0056b3; }
+        button:disabled { background-color: #6c757d; cursor: not-allowed; }
+        .log {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Simple EmailJS - DigiBusiness</h1>
+        <p>Ce test vérifie la configuration EmailJS et envoie un email de test.</p>
+        
+        <div id="status-container"></div>
+        
+        <h2>📋 Configuration Actuelle</h2>
+        <div id="config-display" class="log">Chargement de la configuration...</div>
+        
+        <h2>✉️ Test d'Envoi d'Email</h2>
+        <form id="test-form">
+            <label for="test-name">Nom du testeur:</label>
+            <input type="text" id="test-name" value="Test DigiBusiness" required>
+            
+            <label for="test-email">Email du testeur:</label>
+            <input type="email" id="test-email" value="test@digibusiness.com" required>
+            
+            <label for="test-message">Message de test:</label>
+            <textarea id="test-message" rows="4" required>Ceci est un test de la configuration EmailJS pour le projet DigiBusiness. Si vous recevez ce message, la configuration fonctionne correctement.</textarea>
+            
+            <button type="submit" id="send-btn">📤 Envoyer Email de Test</button>
+            <button type="button" id="test-partial-btn">📝 Simuler Données Partielles</button>
+            <button type="button" id="clear-log-btn">🗑️ Effacer Log</button>
+        </form>
+        
+        <h2>📊 Journal des Tests</h2>
+        <div id="test-log" class="log">Prêt pour les tests...<br></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="emailjs-config.js"></script>
+    <script>
+        // Variables globales
+        let testCounter = 0;
+        
+        // Fonction pour afficher les statuts
+        function showStatus(message, type = 'info') {
+            const container = document.getElementById('status-container');
+            const statusDiv = document.createElement('div');
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = message;
+            container.appendChild(statusDiv);
+            
+            // Supprimer après 5 secondes
+            setTimeout(() => {
+                if (statusDiv.parentNode) {
+                    statusDiv.parentNode.removeChild(statusDiv);
+                }
+            }, 5000);
+        }
+        
+        // Fonction pour logger
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('test-log');
+            const timestamp = new Date().toLocaleTimeString('fr-FR');
+            const logEntry = `[${timestamp}] ${type.toUpperCase()}: ${message}<br>`;
+            logDiv.innerHTML += logEntry;
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(`[EmailJS Test] ${message}`);
+        }
+        
+        // Fonction pour afficher la configuration
+        function displayConfig() {
+            const configDiv = document.getElementById('config-display');
+            
+            if (typeof EMAILJS_CONFIG === 'undefined') {
+                configDiv.innerHTML = '❌ ERREUR: Configuration EmailJS non trouvée!<br>Vérifiez que le fichier emailjs-config.js est bien chargé.';
+                showStatus('Configuration EmailJS manquante!', 'error');
+                return false;
+            }
+            
+            let configHtml = '✅ Configuration EmailJS trouvée:<br><br>';
+            configHtml += `📧 SERVICE_ID: ${EMAILJS_CONFIG.SERVICE_ID || 'NON DÉFINI'}<br>`;
+            configHtml += `📄 TEMPLATE_ID: ${EMAILJS_CONFIG.TEMPLATE_ID || 'NON DÉFINI'}<br>`;
+            configHtml += `🔑 PUBLIC_KEY: ${EMAILJS_CONFIG.PUBLIC_KEY ? EMAILJS_CONFIG.PUBLIC_KEY.substring(0, 8) + '...' : 'NON DÉFINI'}<br>`;
+            configHtml += `📮 DESTINATION_EMAIL: ${EMAILJS_CONFIG.DESTINATION_EMAIL || 'NON DÉFINI'}<br>`;
+            
+            configDiv.innerHTML = configHtml;
+            
+            // Vérifier si tous les champs sont définis
+            const requiredFields = ['SERVICE_ID', 'TEMPLATE_ID', 'PUBLIC_KEY', 'DESTINATION_EMAIL'];
+            const missingFields = requiredFields.filter(field => !EMAILJS_CONFIG[field]);
+            
+            if (missingFields.length > 0) {
+                showStatus(`Champs manquants: ${missingFields.join(', ')}`, 'warning');
+                return false;
+            }
+            
+            showStatus('Configuration EmailJS valide!', 'success');
+            return true;
+        }
+        
+        // Fonction pour initialiser EmailJS
+        function initializeEmailJS() {
+            try {
+                if (typeof emailjs === 'undefined') {
+                    throw new Error('Bibliothèque EmailJS non chargée');
+                }
+                
+                emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
+                log('EmailJS initialisé avec succès', 'success');
+                showStatus('EmailJS initialisé!', 'success');
+                return true;
+            } catch (error) {
+                log(`Erreur initialisation EmailJS: ${error.message}`, 'error');
+                showStatus('Erreur initialisation EmailJS!', 'error');
+                return false;
+            }
+        }
+        
+        // Fonction pour envoyer un email de test
+        function sendTestEmail(formData) {
+            testCounter++;
+            const testId = `TEST-${testCounter}-${Date.now()}`;
+            
+            log(`Début du test ${testId}`, 'info');
+            
+            const templateParams = {
+                to_email: EMAILJS_CONFIG.DESTINATION_EMAIL,
+                subject: `Test EmailJS DigiBusiness - ${testId}`,
+                message: `${formData.message}\n\n--- Détails du Test ---\nID: ${testId}\nHeure: ${new Date().toLocaleString('fr-FR')}\nNavigateur: ${navigator.userAgent}`,
+                from_name: formData.name,
+                reply_to: formData.email
+            };
+            
+            log(`Paramètres: ${JSON.stringify(templateParams, null, 2)}`, 'info');
+            
+            // Désactiver le bouton pendant l'envoi
+            const sendBtn = document.getElementById('send-btn');
+            sendBtn.disabled = true;
+            sendBtn.textContent = '📤 Envoi en cours...';
+            
+            emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, templateParams)
+                .then(function(response) {
+                    log(`✅ Email envoyé avec succès! Statut: ${response.status}, Texte: ${response.text}`, 'success');
+                    showStatus(`Email de test envoyé avec succès! (${testId})`, 'success');
+                })
+                .catch(function(error) {
+                    log(`❌ Erreur envoi email: ${JSON.stringify(error)}`, 'error');
+                    showStatus(`Erreur envoi email: ${error.text || error.message}`, 'error');
+                })
+                .finally(function() {
+                    // Réactiver le bouton
+                    sendBtn.disabled = false;
+                    sendBtn.textContent = '📤 Envoyer Email de Test';
+                });
+        }
+        
+        // Fonction pour simuler des données partielles
+        function simulatePartialData() {
+            const partialData = {
+                'nom-complet': 'Test Utilisateur Partiel',
+                'email': 'test.partiel@example.com',
+                'age': '25',
+                'localite': 'Test City',
+                'timestamp': new Date().toLocaleString('fr-FR'),
+                'status': 'Données partielles - Test'
+            };
+            
+            log('Simulation de données partielles', 'info');
+            
+            const templateParams = {
+                to_email: EMAILJS_CONFIG.DESTINATION_EMAIL,
+                subject: 'Test DigiBusiness - Données Partielles',
+                message: `Test de données partielles\n\n${JSON.stringify(partialData, null, 2)}`,
+                from_name: 'Test Système',
+                reply_to: 'test@digibusiness.com'
+            };
+            
+            emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, templateParams)
+                .then(function(response) {
+                    log('✅ Simulation données partielles envoyée!', 'success');
+                    showStatus('Simulation données partielles envoyée!', 'success');
+                })
+                .catch(function(error) {
+                    log(`❌ Erreur simulation: ${JSON.stringify(error)}`, 'error');
+                    showStatus('Erreur simulation données partielles!', 'error');
+                });
+        }
+        
+        // Initialisation au chargement de la page
+        document.addEventListener('DOMContentLoaded', function() {
+            log('Démarrage des tests EmailJS', 'info');
+            
+            // Vérifier et afficher la configuration
+            const configValid = displayConfig();
+            
+            if (configValid) {
+                // Initialiser EmailJS
+                const emailjsReady = initializeEmailJS();
+                
+                if (!emailjsReady) {
+                    log('Impossible de continuer sans EmailJS', 'error');
+                    return;
+                }
+            } else {
+                log('Configuration invalide, tests désactivés', 'error');
+                document.getElementById('send-btn').disabled = true;
+                document.getElementById('test-partial-btn').disabled = true;
+                return;
+            }
+            
+            // Gestionnaire de formulaire
+            document.getElementById('test-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    name: document.getElementById('test-name').value,
+                    email: document.getElementById('test-email').value,
+                    message: document.getElementById('test-message').value
+                };
+                
+                sendTestEmail(formData);
+            });
+            
+            // Bouton simulation données partielles
+            document.getElementById('test-partial-btn').addEventListener('click', simulatePartialData);
+            
+            // Bouton effacer log
+            document.getElementById('clear-log-btn').addEventListener('click', function() {
+                document.getElementById('test-log').innerHTML = 'Log effacé...<br>';
+                log('Log effacé par l\'utilisateur', 'info');
+            });
+            
+            log('Interface de test prête', 'success');
+        });
+    </script>
+</body>
+</html>
